@@ -10,5 +10,5 @@ When asked to put harakat (tashkeel) on chunks of a book in `books/<slug>/`:
    python3 scripts/turath.py check <slug> NNN
    ```
    Fix every `BAD` spot until the command prints only `OK`.
-5. Never use Python tashkeel libraries, external scripts, or weaker/cheaper subagents to generate harakat. Vowel every word directly with the active top-tier model (Gemini 4 Neon High or Claude Opus).
+5. **Strict model rule:** ONLY use **Gemini 4 Neon (High)** (or Claude Opus if explicitly on Claude) for every harakat chunk. NEVER use Flash, Flash Lite, Pro, or any weaker/fallback model — not directly and not via subagents (if spawning subagents for parallel chunks, ALWAYS pass `Model: "inherit"`). Never use Python tashkeel libraries or external scripts to generate harakat.
 6. Qur'anic verses inside `﴿ ﴾` must match `data/quran-simple.txt` verbatim (never vowel Qur'an from memory).
